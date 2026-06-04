@@ -1,0 +1,29 @@
+[project]
+name = "mini-agent"
+version = "0.1.0"
+description = "LangChain olmadan, sıfırdan tool-calling agent: loop + decorator registry + Gemini/local fallback"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "deep.ai dev" }]
+dependencies = [
+    "pydantic>=2.6",
+    "google-genai>=0.3",
+    "python-dotenv>=1.2.2",
+]
+
+[project.optional-dependencies]
+# Local fallback isteyenler için (offline GGUF). Kurulumu ağır olabilir.
+local = ["llama-cpp-python>=0.2.90"]
+dev = ["pytest>=8.0"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mini_agent"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
